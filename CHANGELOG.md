@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.1
+
+### Dec 27, 2026
+
+### ✨ Added
+
+- Added `AuthFailureType.fromCode(String code)` and `AuthFailure.fromCode(String code)` to map auth error codes (e.g. `FirebaseAuthException.code`) to `AuthFailureType` / `AuthFailure` without introducing a `firebase_auth` dependency.
+
 ## 0.1.0
 
 ### Dec 26, 2026

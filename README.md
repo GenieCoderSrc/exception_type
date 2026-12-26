@@ -5,16 +5,15 @@ A Dart package providing standardized failure messages and error handling classe
 ## Features
 - Predefined error messages for various failure scenarios.
 - Structured failure handling using custom failure classes.
+- Auth error code mapping via `AuthFailure.fromCode` and `AuthFailureType.fromCode`.
 - Easy mapping of failures to user-friendly messages.
 
 ## Installation
 Add the following to your `pubspec.yaml`:
 
 ```yaml
-resolution: workspace
-
 dependencies:
-  exception_type: latest_version
+  exception_type: ^0.1.1
 ```
 
 Then run:
@@ -30,54 +29,32 @@ dart pub get
 import 'package:exception_type/exception_type.dart';
 ```
 
+### Mapping Auth Error Codes to `AuthFailure`
+```dart
+final AuthFailure failure = AuthFailure.fromCode('invalid-credential');
+// AuthFailure(AuthFailureType.wrongUsernamePassword)
+
+final AuthFailureType type = AuthFailureType.fromCode('too-many-requests');
+// AuthFailureType.tooManyRequests
+```
+
 ### Handling Authentication Failures
 ```dart
-import 'package:exception_type/failures/auth_failure.dart';
-import 'package:exception_type/constants/auth_failure_messages.dart';
-
-String handleAuthError(AuthFailureType failureType) {
-  switch (failureType) {
-    case AuthFailureType.unauthorised:
-      return AuthFailureMessages.unauthorised;
-    case AuthFailureType.networkRequestFailed:
-      return AuthFailureMessages.networkRequestFailed;
-    default:
-      return AuthFailureMessages.unknown;
-  }
-}
+final String message = mapAuthFailureToMessage(AuthFailureType.wrongPassword);
+// 'Incorrect password.'
 ```
 
 ### Handling Database Failures
 ```dart
-import 'package:exception_type/failures/db_failure.dart';
-import 'package:exception_type/constants/db_failure_messages.dart';
-
-String handleDbError(DbFailureType failureType) {
-  switch (failureType) {
-    case DbFailureType.permissionDenied:
-      return DbFailureMessages.permissionDenied;
-    case DbFailureType.dataNotFound:
-      return DbFailureMessages.dataNotFound;
-    default:
-      return DbFailureMessages.somethingWrong;
-  }
-}
+final String message = mapDbFailureToMessage(DbFailureType.dataNotFound);
 ```
 
 ### Mapping Failures to Messages
 ```dart
-import 'package:exception_type/exception_type.dart';
-
-String mapFailureToMessage(IFailure failure) {
-  switch (failure.runtimeType) {
-    case AuthFailure:
-      return handleAuthError((failure as AuthFailure).failureType);
-    case DbFailure:
-      return handleDbError((failure as DbFailure).failureType);
-    default:
-      return "An unexpected error occurred.";
-  }
-}
+final String message = mapFailureToMessage(
+  AuthFailure.fromCode('user-not-found'),
+);
+// 'Please! Sign Up.'
 ```
 
 ## Contributing

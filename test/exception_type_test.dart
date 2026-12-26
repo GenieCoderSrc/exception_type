@@ -150,6 +150,74 @@ void main() {
     });
   });
 
+  group('AuthFailure.fromCode & AuthFailureType.fromCode', () {
+    test('maps known auth error codes to expected AuthFailureType', () {
+      expect(
+        AuthFailureType.fromCode('user-not-found'),
+        AuthFailureType.userNotFound,
+      );
+      expect(
+        AuthFailureType.fromCode('wrong-password'),
+        AuthFailureType.wrongPassword,
+      );
+      expect(
+        AuthFailureType.fromCode('invalid-credential'),
+        AuthFailureType.wrongUsernamePassword,
+      );
+      expect(
+        AuthFailureType.fromCode('invalid-email'),
+        AuthFailureType.wrongUsernamePassword,
+      );
+      expect(
+        AuthFailureType.fromCode('too-many-requests'),
+        AuthFailureType.tooManyRequests,
+      );
+      expect(
+        AuthFailureType.fromCode('network-request-failed'),
+        AuthFailureType.networkRequestFailed,
+      );
+      expect(
+        AuthFailureType.fromCode('email-already-in-use'),
+        AuthFailureType.emailAlreadyInUse,
+      );
+      expect(
+        AuthFailureType.fromCode('weak-password'),
+        AuthFailureType.weakPassword,
+      );
+      expect(
+        AuthFailureType.fromCode('requires-recent-login'),
+        AuthFailureType.requiresRecentLogin,
+      );
+      expect(
+        AuthFailureType.fromCode('credential-already-in-use'),
+        AuthFailureType.credentialAlreadyInUse,
+      );
+      expect(
+        AuthFailureType.fromCode('invalid-verification-code'),
+        AuthFailureType.invalidVerificationCode,
+      );
+      expect(
+        AuthFailureType.fromCode('permission-denied'),
+        AuthFailureType.permissionDenied,
+      );
+      expect(
+        AuthFailureType.fromCode('some-unknown-code'),
+        AuthFailureType.unknown,
+      );
+    });
+
+    test('AuthFailure.fromCode wraps the mapped AuthFailureType', () {
+      expect(
+        AuthFailure.fromCode('invalid-credential'),
+        const AuthFailure(AuthFailureType.wrongUsernamePassword),
+      );
+      expect(
+        AuthFailure.fromCode('unrecognized-code'),
+        const AuthFailure(AuthFailureType.unknown),
+      );
+    });
+  });
+
   group('mapFailureToMessage', () {
     test('maps concrete IFailure instances correctly', () {
       expect(
