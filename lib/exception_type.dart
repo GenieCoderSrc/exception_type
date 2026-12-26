@@ -1,6 +1,7 @@
 export 'package:exception_type/error_msg/get_auth_error_msg.dart';
 export 'package:exception_type/error_msg/get_location_error_msg.dart';
 export 'package:exception_type/error_msg/get_server_error_msg.dart';
+export 'package:exception_type/error_msg/map_db_failure_to_message.dart';
 export 'package:exception_type/error_msg/map_failure_to_msg.dart';
 export 'package:exception_type/failures/api_failure.dart';
 export 'package:exception_type/failures/auth_failure.dart';

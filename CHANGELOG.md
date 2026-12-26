@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.0
+
+### Dec 26, 2026
+
+### 🔧 Changed
+
+- Refactored error message constants to follow DRY and SRP:
+  - Added private constructors to `AuthFailureMessages` and `DbFailureMessages`.
+  - Moved `permissionDeniedForever` into new `LocationErrorMessages` class.
+  - Removed duplicate `permissionDenied` from `AuthFailureMessages` and `DbFailureMessages` (reusing `ErrorConstants.permissionDenied`).
+  - Removed duplicate `somethingWrong` from `DbFailureMessages` (reusing `ErrorConstants.somethingWentWrong`).
+  - Removed duplicate `wrongUsernamePassword` and unused UI label constants (`username`, `password`, `signIn`, `logout`, `enterPassword`, `guestSignIn`) from `ErrorConstants`.
+  - Renamed `ErrorConstants.CACHE_FAILURE_MESSAGE` to `ErrorConstants.cacheFailureMessage`, `ErrorConstants.SERVER_FAILURE_MESSAGE` to `ErrorConstants.serverFailureMessage`, and `ErrorConstants.sangatNotExist` to `ErrorConstants.resourceNotExist`.
+- Removed dead commented-out `getAuthErrorMsg` function from `get_auth_error_msg.dart`.
+- Exported `map_db_failure_to_message.dart` from `exception_type.dart`.
+- Updated `example/main.dart` to use the package's exported mapper functions directly.
+
+### 🐛 Fixed
+
+- Made `getServerErrorMsg` exhaustive over `ApiFailureType` so `ApiFailureType.unauthorised` returns `AuthFailureMessages.unauthorised`, `ApiFailureType.permissionDenied` returns `ErrorConstants.permissionDenied`, and `ApiFailureType.api` returns `ErrorConstants.serverFailureMessage` instead of falling through to `wrongUsernamePassword`.
+- Fixed `mapFailureToMessage` to pattern match directly on `failure` instead of `failure.runtimeType`, added handling for `ApiFailure` and `LocationError`, and mapped `ServerFailure`, `CacheFailure`, `FirebaseAuthFailure`, and `DynamicLinkError` to their proper constants.
+
 ## 0.0.6
 
 ### Sep 30, 2026
